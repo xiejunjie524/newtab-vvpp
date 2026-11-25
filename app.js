@@ -42,6 +42,7 @@
   let toastTimeout;
   let pendingConfirmation;
   let noteDirty = false;
+  document.querySelectorAll('[data-group]').forEach(button => { button.title = views[button.dataset.group]; button.ariaLabel = views[button.dataset.group]; });
   const icons = () => window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true' } });
   const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   function icon(name) {
