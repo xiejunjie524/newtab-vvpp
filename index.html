@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NewTab 新页，你的日常起始页。搜索、常用网站、待办与随手记。">
+  <meta name="theme-color" content="#f5f6f7">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action https://www.bing.com https://www.google.com https://www.baidu.com https://duckduckgo.com; frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>新页 NewTab · 每天，从这里开始</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./lucide.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要内容</a>
+  <aside class="sidebar">
+    <a href="./" class="brand" aria-label="新页首页"><span class="brand-icon"><i data-lucide="layers-2"></i></span><span>新页<span class="brand-en">NEWTAB</span></span></a>
+    <div class="nav-label">我的空间</div>
+    <nav id="navigation" aria-label="网站分组">
+      <button class="nav-item active" data-group="all" aria-current="page"><i data-lucide="layout-grid"></i><span>全部网站</span><span class="nav-count" id="all-count"></span></button>
+      <button class="nav-item" data-group="favorites"><i data-lucide="star"></i><span>我的收藏</span><span class="nav-count" id="favorite-count"></span></button>
+      <div class="nav-label group-label">网站分组</div>
+      <button class="nav-item" data-group="daily"><i data-lucide="compass"></i><span>日常常用</span></button>
+      <button class="nav-item" data-group="ai"><i data-lucide="sparkles"></i><span>AI 助手</span></button>
+      <button class="nav-item" data-group="create"><i data-lucide="palette"></i><span>灵感创作</span></button>
+      <button class="nav-item" data-group="dev"><i data-lucide="code-2"></i><span>开发工具</span></button>
+      <button class="nav-item" data-group="read"><i data-lucide="book-open"></i><span>阅读探索</span></button>
+    </nav>
+    <div class="sidebar-bottom"><span class="little-dot"></span>每天，打开新的一页<button class="icon-button" data-action="settings" title="设置" aria-label="设置"><i data-lucide="settings-2"></i></button></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="breadcrumb">我的空间 <span>/</span> <b id="current-view">全部网站</b></span><div class="top-tools"><span id="today-short"></span><button class="icon-button" data-action="theme" title="切换明暗主题" aria-label="切换明暗主题"><i data-lucide="sun-moon"></i></button><button class="icon-button" data-action="settings" title="设置" aria-label="设置"><i data-lucide="settings-2"></i></button><span class="avatar" aria-label="我的起始页">N</span></div></header>
+    <main id="main">
+      <section class="welcome" aria-label="时钟和日期"><div class="welcome-content"><p id="greeting">下午好，今天也有新发现</p><div class="clock"><time id="clock">--:--</time><span id="seconds">00</span></div><div id="date"></div></div><div class="landscape-caption"><span class="landscape-line"></span>慢一点，也没关系<span class="photo-credit">摄影 / Unsplash</span></div></section>
+      <form id="search" class="search" role="search" target="_blank" action="https://www.bing.com/search" method="get" rel="noopener noreferrer"><i data-lucide="search"></i><select id="engine" aria-label="搜索引擎"><option value="bing">必应</option><option value="google">Google</option><option value="baidu">百度</option><option value="duck">DuckDuckGo</option></select><span class="search-divider"></span><input id="search-query" name="q" placeholder="搜索一下，发现更多" aria-label="搜索内容" maxlength="500" required autocomplete="off"><button type="submit" class="search-submit" aria-label="开始搜索" title="开始搜索"><i data-lucide="arrow-up-right"></i></button></form>
+      <div class="main-grid">
+        <section class="sites" aria-labelledby="sites-heading"><div class="section-heading"><div><h1 id="sites-heading">全部网站 <span id="site-count"></span></h1><p id="section-subtitle">熟悉的地方，一步直达</p></div><div class="section-actions"><button class="icon-button" id="toggle-filter" title="查找网站" aria-label="查找网站" aria-expanded="false"><i data-lucide="search"></i></button><button class="primary small" id="add-site"><i data-lucide="plus"></i>添加网站</button></div></div><div class="site-filter" id="site-filter" hidden><input type="search" id="filter-query" placeholder="输入名称、网址或分组" aria-label="查找已添加的网站"></div><div id="site-groups"></div><div class="empty" id="site-empty" hidden><i data-lucide="search-x"></i><h2>这里还没有网站</h2><p id="empty-copy">添加一个常去的地方吧</p><button class="text-button" id="empty-add">添加网站 <i data-lucide="arrow-right"></i></button></div></section>
+        <aside class="daily-tools" aria-label="今日工具"><section class="tasks"><div class="tool-heading"><h2><i data-lucide="check-check"></i>今日待办</h2><span id="task-count">0/0</span></div><div class="task-progress"><div id="task-progress"></div></div><form id="task-form" class="task-form"><input id="task-input" aria-label="新的待办事项" placeholder="今天，想完成什么？" maxlength="120" required><button class="icon-button" aria-label="添加待办" title="添加待办"><i data-lucide="plus"></i></button></form><div id="task-list"></div><p class="tool-empty" id="task-empty">留一点时间，给想做的事。</p><button class="text-button completed-toggle" id="completed-toggle" aria-expanded="true">收起已完成 <i data-lucide="chevron-up"></i></button></section><section class="notes"><div class="tool-heading"><h2><i data-lucide="notebook-pen"></i>随手记</h2><span id="note-status" role="status">已保存</span></div><textarea id="note" maxlength="10000" aria-label="随手记" placeholder="一个灵感，一句话，或是明天的计划……" spellcheck="false"></textarea><div class="note-bottom"><span id="note-count">0 字</span><i data-lucide="leaf" aria-hidden="true"></i></div></section><div class="daily-date"><span id="day-number">25</span><div><b id="day-week">星期三</b><p id="day-month">2026 年 11 月</p></div><i data-lucide="calendar-days"></i></div></aside>
+      </div>
+      <footer><span>NEWTAB <span class="footer-dot">·</span> 新页</span><span>给每一天，一个清爽的开始</span><button class="text-button" data-action="settings"><i data-lucide="sliders-horizontal"></i>偏好设置</button></footer>
+    </main>
+  </div>
+  <dialog id="site-dialog" aria-labelledby="site-dialog-title"><form id="site-form"><div class="dialog-heading"><h2 id="site-dialog-title">添加网站</h2><button type="button" class="icon-button" data-close title="关闭" aria-label="关闭"><i data-lucide="x"></i></button></div><input type="hidden" id="site-id"><label for="site-name">网站名称</label><input id="site-name" maxlength="40" required placeholder="例如：我的博客"><label for="site-url">网址</label><input id="site-url" type="text" inputmode="url" maxlength="2048" required placeholder="https://example.com"><label for="site-group">分组</label><select id="site-group"><option value="daily">日常常用</option><option value="ai">AI 助手</option><option value="create">灵感创作</option><option value="dev">开发工具</option><option value="read">阅读探索</option></select><label for="site-description">备注</label><input id="site-description" maxlength="60" placeholder="可选"><p id="site-error" class="form-error" role="alert"></p><div class="dialog-actions"><button class="danger text-button" type="button" id="delete-site" hidden><i data-lucide="trash-2"></i>删除</button><span></span><button type="button" class="secondary" data-close>取消</button><button type="submit" class="primary">保存网站</button></div></form></dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-heading"><h2 id="settings-title">偏好设置</h2><button class="icon-button" data-close aria-label="关闭" title="关闭"><i data-lucide="x"></i></button></div><label for="theme">外观</label><select id="theme"><option value="light">浅色</option><option value="dark">深色</option><option value="system">跟随系统</option></select><label class="check-label"><span>显示风景封面</span><input type="checkbox" id="show-cover" role="switch"></label><label for="custom-greeting">问候语</label><input id="custom-greeting" maxlength="50" placeholder="留空使用每日问候"><div class="settings-section"><h3>数据备份</h3><div class="backup-buttons"><button class="secondary" id="export"><i data-lucide="download"></i>导出备份</button><button class="secondary" id="import"><i data-lucide="upload"></i>导入备份</button><input type="file" id="import-file" accept="application/json,.json" hidden></div><p class="settings-note">收藏、待办与便签保存在当前浏览器。更换设备前，可以导出备份。</p></div><div class="settings-section credits"><h3>关于新页</h3><p>NewTab · new.vvpp.cc</p><p>风景照片来自 Unsplash，图标来自 Lucide。</p><a href="./credits.html" target="_blank" rel="noopener noreferrer">素材与开源许可 <i data-lucide="external-link"></i></a></div></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">确认操作</h2><p id="confirm-message"></p><div class="dialog-actions"><span></span><button class="secondary" id="confirm-cancel">取消</button><button class="primary" id="confirm-ok">确认</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">请启用 JavaScript 以使用网站收藏、待办与便签。<a href="https://www.bing.com/">前往必应搜索</a></div></noscript>
+</body>
+</html>
